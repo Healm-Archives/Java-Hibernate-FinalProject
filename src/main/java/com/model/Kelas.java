@@ -45,6 +45,9 @@ public class Kelas {
 
     @OneToMany(mappedBy = "kelas")
     private Set<Score> scores = new HashSet<>();
+
+    @OneToMany
+    private Set<Activity> activities = new HashSet<>();
     
     public Set<Student> getStudents() {return students;}
     public int getId() {return id;}
@@ -52,6 +55,7 @@ public class Kelas {
     public Teacher getTeacher() {return teacher;}
     public Course getCourse() {return course;}
     public Set<Score> getScores() { return scores; }
+    public Set<Activity> getActivities() {return activities;}
     
     public void setId(int id) {this.id = id;}
     public void setClassId(String classId) {this.classId = classId;}

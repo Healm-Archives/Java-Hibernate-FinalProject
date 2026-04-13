@@ -31,12 +31,14 @@
 
         <!-- Mention annotated class -->
         <!-- Entity Mapping -->
+        <!-- <mapping class="com.model.YourEntity"/> -->
         <mapping class="com.model.User"/>
-        <mapping class="com.model.YourEntity"/>
         <mapping class="com.model.Student"/>
         <mapping class="com.model.Teacher"/>
         <mapping class="com.model.Course"/>
         <mapping class="com.model.Kelas"/>
         <mapping class="com.model.Score"/>
+        <mapping class="com.model.Meeting"/>
+        <mapping class="com.model.Assignment"/>
     </session-factory>
 </hibernate-configuration>

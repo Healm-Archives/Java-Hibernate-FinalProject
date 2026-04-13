@@ -21,17 +21,17 @@ public class Course {
     private String name;
     
     @NotNull
-    @Column(name = "course_id", nullable = false)
-    private String courseId;
+    @Column(name = "course_code", nullable = false)
+    private String courseCode;
 
     public Course(String name, String courseId) {
         this.name = name;
-        this.courseId = courseId;
+        this.courseCode = courseId;
     }
 
     public String getName() {return name;}
-    public String getCourseId() {return courseId;}
+    public String getCourseId() {return courseCode;}
 
     public void setName(String name) {this.name = name;}
-    public void setCourseId(String courseId) {this.courseId = courseId;}
+    public void setCourseId(String courseCode) {this.courseCode = courseCode;}
 }

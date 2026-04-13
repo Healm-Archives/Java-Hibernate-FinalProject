@@ -1,6 +1,7 @@
 package com.model;
 
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
@@ -15,10 +16,10 @@ public class Score {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-    @Column(nullable = false)
+    @Column(name = "nilai", nullable = false)
     private int value;
 
-    @ManyToOne
+    @ManyToOne(fetch = FetchType.LAZY)
     private Kelas kelas;
 
     @ManyToOne
@@ -30,6 +31,11 @@ public class Score {
         this.value = value;
         this.kelas = kelas;
         this.student = student;
+    }
+
+    public Score(int value, Kelas kelas) {
+        this.value = value;
+        this.kelas = kelas;
     }
 
     public int getId() { return id; }
