@@ -52,7 +52,8 @@ public class Meeting extends Activity {
     }
     
     public Meeting(String description, Course course, Kelas kelas, Teacher teacher, LocalDateTime meetingStartTime) {
-        this.description = description;
+        super(description);
+        // this.description = description;
         this.course = course;
         this.kelas = kelas;
         this.teacher = teacher;

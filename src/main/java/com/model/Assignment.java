@@ -36,7 +36,8 @@ public class Assignment extends Activity{
     private Set<Student> assignee = new HashSet<>();
 
     public Assignment(String description, Course course, Kelas kelas, Teacher teacher, LocalDateTime dueDate) {
-        this.description = description;
+        super(description);
+        // this.description = description;
         this.course = course;
         this.kelas = kelas;
         this.teacher = teacher;

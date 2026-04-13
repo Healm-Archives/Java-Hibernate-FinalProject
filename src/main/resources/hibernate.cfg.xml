@@ -31,7 +31,6 @@
 
         <!-- Mention annotated class -->
         <!-- Entity Mapping -->
-        <!-- <mapping class="com.model.YourEntity"/> -->
         <mapping class="com.model.User"/>
         <mapping class="com.model.Student"/>
         <mapping class="com.model.Teacher"/>

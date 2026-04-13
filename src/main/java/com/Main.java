@@ -12,11 +12,13 @@ import com.model.Assignment;
 // import com.model.*;
 import com.util.HibernateUtil;
 
+import java.time.LocalDateTime;
 import java.util.HashSet;
 import java.util.Random;
 import java.util.Set;
 
-// import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.LocalDateTime;
 
 import org.hibernate.Session;
 import org.hibernate.Transaction;
@@ -31,14 +33,8 @@ public class Main {
             tr = session.beginTransaction();
 
             // Create a new entity object
-            User user = new User("Oren luar", "12345");
-
-            // Save the entity (deprecated)
-            // session.save(user);
+            User user = new User("Kucing Oren", "12345");
             session.persist(user);
-            
-            // Commit the transaction
-            // tr.commit();
 
             Teacher teacher1 = new Teacher("Jos Timanta Tarigan", "123", "001");
             session.persist(teacher1);
@@ -197,10 +193,6 @@ public class Main {
             kelas4.getStudents().add(student19);
             kelas4.getStudents().add(student20);
             session.persist(kelas4);
-            
-            // for (Kelas k : student1.getKelases()){
-            //     System.out.println(k.getId());
-            // }
 
             Set<Kelas> kelases = new HashSet<>();
             kelases.add(kelas);
@@ -225,31 +217,45 @@ public class Main {
             studentViewRapor.getKHS();
 
             Set<Student>_student ;
+            DateTimeFormatter dateFormat = DateTimeFormatter.ofPattern("HH:mm:ss, dd MMM yyyy");
 
             for (Kelas k : kelases){
                 for (int i = 0 ; i < 3 ; i++){
-                    _student = new HashSet<>();
+                    _student = new HashSet<>();  
                     for (Student s : k.getStudents()){
                         if(random.nextInt(100) % 4 != 0){
                             _student.add(s);    
                         }
                     }
                     if (random.nextInt(100) % 3 == 0 ){
-                        Assignment asg = new Assignment(String.format("Tugas ke-%d %s dari %s", i, k.getCourse(), k, k.getTeacher()), k.getCourse(), k, k.getTeacher(), null);
+                        LocalDateTime asgDueDate = LocalDateTime.now().plusHours(6 + random.nextLong(i + 1) * 3 + i * 2);
+                        
+                        Assignment asg = new Assignment(
+                            String.format("Tugas ke-%d %s dari %s dengan deadline %s", 
+                                i, k.getCourse().getName(), k.getTeacher().getUsername(), 
+                                asgDueDate.format(dateFormat)),
+                            k.getCourse(), k, k.getTeacher(), asgDueDate);
                         asg.getAssignee().addAll(_student);
-
+                        
                         session.persist(asg);
                         k.getActivities().add(asg);
                     } else {
-                        Meeting meet = new Meeting(String.format("Meeting ke-%d %s dari %s", i, k.getCourse(), k, k.getTeacher()), k.getCourse(), k, k.getTeacher(), null);
+                        LocalDateTime meetStartTime = LocalDateTime.now().plusHours(4 + random.nextLong(i + 1) * 2 + i * 3);
+
+                        Meeting meet = new Meeting(
+                            String.format("Meeting ke-%d %s dari %s pada %s", 
+                            i, k.getCourse().getName(), k.getTeacher().getUsername(),
+                            meetStartTime.format(dateFormat)), 
+                            k.getCourse(), k, k.getTeacher(), meetStartTime);
                         meet.getAttendee().addAll(_student);
                         
                         session.persist(meet);
                         k.getActivities().add(meet);
                     }
                 }
-            }
-    
+            }        
+
+            // Commit the transaction
             tr.commit();
         } catch (Exception e){
             if (tr != null) tr.rollback();

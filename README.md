@@ -11,4 +11,8 @@
 
 - Kevin Maverick (221401080)
 
+## Link Video:
+- https://youtu.be/BdMpoRX22oM
+
+
 bwt database `hib_db`
